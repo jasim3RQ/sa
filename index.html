@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إنجاز قضاء الصلوات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>قضاء الصلوات</h1>
+            <p>اللهم أعنا على ذكرك وشكرك وحسن عبادتك</p>
+        </header>
+
+        <div id="auth-section" class="card">
+            <h2 id="auth-title">تسجيل الدخول</h2>
+            <div class="input-group">
+                <label>اسم المستخدم (بدون مسافات):</label>
+                <input type="text" id="username" placeholder="مثال: jassim2026">
+            </div>
+            <div class="input-group">
+                <label>كلمة المرور:</label>
+                <input type="password" id="password" placeholder="********">
+            </div>
+            <button id="auth-btn" class="btn-primary" onclick="handleAuth()">دخول</button>
+            <p id="auth-switch" onclick="toggleAuthMode()">ليس لديك حساب؟ اضغط هنا لإنشاء حساب جديد</p>
+            <p id="auth-msg" class="error-msg"></p>
+        </div>
+
+        <div id="main-app" class="hidden">
+            
+            <div class="top-controls">
+                <span id="welcome-msg"></span>
+                <div class="header-buttons">
+                    <button onclick="editBalance()" class="btn-edit">تعديل الرصيد ⚙️</button>
+                    <button onclick="logout()" class="btn-logout">خروج 🚪</button>
+                </div>
+            </div>
+
+            <div id="setup-section" class="card hidden">
+                <h2>مرحباً بك! إعداد الرصيد الكلي</h2>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">هذه الخطوة تتم مرة واحدة فقط لتهيئة حسابك.</p>
+                <div class="input-group">
+                    <label for="missed-years">أدخل عدد السنوات التي فاتتك:</label>
+                    <input type="number" id="missed-years" min="0.1" step="0.1" placeholder="مثال: 5 أو 1.5">
+                </div>
+                <button onclick="startTracking()" class="btn-primary">حفظ وإنشاء الجداول</button>
+            </div>
+
+            <div id="dashboard-sections" class="hidden">
+                <div id="achievements-section" class="card achievements-card">
+                    <h2>🏆 جدول الإنجازات والتسجيل</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الصلاة</th>
+                                    <th>تسجيل إنجاز (+ / -)</th>
+                                    <th>أيام متبقية</th>
+                                    <th>أسابيع متبقية</th>
+                                    <th>أشهر متبقية</th>
+                                    <th>سنوات متبقية</th>
+                                </tr>
+                            </thead>
+                            <tbody id="achievements-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="weekly-section" class="card weekly-card">
+                    <h2>📅 الجدول الأسبوعي</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الصلاة</th>
+                                    <th>الأسبوع الحالي</th>
+                                    <th>إنجاز الأسبوع</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weekly-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="monthly-section" class="card monthly-card">
+                    <h2>🌙 الجدول الشهري</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الصلاة</th>
+                                    <th>الشهر الحالي</th>
+                                    <th>إنجاز الشهر</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthly-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="yearly-section" class="card yearly-card">
+                    <h2>☀️ الجدول السنوي</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الصلاة</th>
+                                    <th>السنة الحالية</th>
+                                    <th>إنجاز السنة</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearly-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
